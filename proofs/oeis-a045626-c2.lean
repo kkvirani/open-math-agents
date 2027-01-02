@@ -50,7 +50,7 @@ lemma chain (s : ℕ → Fin 5 → ℝ)
       simp only [B_sum_left, B_zero_left, hG] at this
       exact this
     have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4
-    simp (config := { decide := true }) only [Fin.sum_univ_five, if_true, if_false] at e0 e1 e2 e3 e4
+    simp only [Fin.sum_univ_five, if_true, if_false, show ¬((0 : Fin 5) = 1) from by decide, show ¬((0 : Fin 5) = 2) from by decide, show ¬((0 : Fin 5) = 3) from by decide, show ¬((0 : Fin 5) = 4) from by decide, show ¬((1 : Fin 5) = 0) from by decide, show ¬((1 : Fin 5) = 2) from by decide, show ¬((1 : Fin 5) = 3) from by decide, show ¬((1 : Fin 5) = 4) from by decide, show ¬((2 : Fin 5) = 0) from by decide, show ¬((2 : Fin 5) = 1) from by decide, show ¬((2 : Fin 5) = 3) from by decide, show ¬((2 : Fin 5) = 4) from by decide, show ¬((3 : Fin 5) = 0) from by decide, show ¬((3 : Fin 5) = 1) from by decide, show ¬((3 : Fin 5) = 2) from by decide, show ¬((3 : Fin 5) = 4) from by decide, show ¬((4 : Fin 5) = 0) from by decide, show ¬((4 : Fin 5) = 1) from by decide, show ¬((4 : Fin 5) = 2) from by decide, show ¬((4 : Fin 5) = 3) from by decide] at e0 e1 e2 e3 e4
     ring_nf at e0 e1 e2 e3 e4
     intro i
     fin_cases i <;> simp <;> linarith
@@ -69,7 +69,7 @@ lemma chain (s : ℕ → Fin 5 → ℝ)
   rw [show w 2 = s (n + 2) from rfl, t 2 (by norm_num) (by norm_num)] at q2
   rw [show w 3 = s (n + 3) from rfl, t 3 (by norm_num) (by norm_num)] at q3
   rw [show w 4 = s (n + 4) from rfl, t 4 (by norm_num) (by norm_num)] at q4
-  simp (config := { decide := true }) only [Fin.sum_univ_five, if_true, if_false] at q1 q2 q3 q4
+  simp only [Fin.sum_univ_five, if_true, if_false, show ¬((0 : Fin 5) = 1) from by decide, show ¬((0 : Fin 5) = 2) from by decide, show ¬((0 : Fin 5) = 3) from by decide, show ¬((0 : Fin 5) = 4) from by decide, show ¬((1 : Fin 5) = 0) from by decide, show ¬((1 : Fin 5) = 2) from by decide, show ¬((1 : Fin 5) = 3) from by decide, show ¬((1 : Fin 5) = 4) from by decide, show ¬((2 : Fin 5) = 0) from by decide, show ¬((2 : Fin 5) = 1) from by decide, show ¬((2 : Fin 5) = 3) from by decide, show ¬((2 : Fin 5) = 4) from by decide, show ¬((3 : Fin 5) = 0) from by decide, show ¬((3 : Fin 5) = 1) from by decide, show ¬((3 : Fin 5) = 2) from by decide, show ¬((3 : Fin 5) = 4) from by decide, show ¬((4 : Fin 5) = 0) from by decide, show ¬((4 : Fin 5) = 1) from by decide, show ¬((4 : Fin 5) = 2) from by decide, show ¬((4 : Fin 5) = 3) from by decide] at q1 q2 q3 q4
   ring_nf at q1 q2 q3 q4
   have hq : contactForm (s (n + 5)) (s (n + 5)) = 1 := unitSphere _
   have hq' : contactForm (s (n + 5)) (s (n + 5)) =
@@ -79,7 +79,7 @@ lemma chain (s : ℕ → Fin 5 → ℝ)
     rw [this]
     exact Finset.sum_congr rfl (fun i _ => by rw [B_comm])
   rw [hq] at hq'
-  simp (config := { decide := true }) only [hxw, Fin.sum_univ_five, if_true, if_false] at hq'
+  simp only [hxw, Fin.sum_univ_five, if_true, if_false, show ¬((0 : Fin 5) = 1) from by decide, show ¬((0 : Fin 5) = 2) from by decide, show ¬((0 : Fin 5) = 3) from by decide, show ¬((0 : Fin 5) = 4) from by decide, show ¬((1 : Fin 5) = 0) from by decide, show ¬((1 : Fin 5) = 2) from by decide, show ¬((1 : Fin 5) = 3) from by decide, show ¬((1 : Fin 5) = 4) from by decide, show ¬((2 : Fin 5) = 0) from by decide, show ¬((2 : Fin 5) = 1) from by decide, show ¬((2 : Fin 5) = 3) from by decide, show ¬((2 : Fin 5) = 4) from by decide, show ¬((3 : Fin 5) = 0) from by decide, show ¬((3 : Fin 5) = 1) from by decide, show ¬((3 : Fin 5) = 2) from by decide, show ¬((3 : Fin 5) = 4) from by decide, show ¬((4 : Fin 5) = 0) from by decide, show ¬((4 : Fin 5) = 1) from by decide, show ¬((4 : Fin 5) = 2) from by decide, show ¬((4 : Fin 5) = 3) from by decide] at hq'
   ring_nf at hq'
   have e2 : c 2 = c 1 := by linarith
   have e3 : c 3 = c 1 := by linarith
